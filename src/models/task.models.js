@@ -1,12 +1,11 @@
 import mongoose, { Schema } from "mongoose";
-import { AvailableTaskStatues, TaskStatusEnum  } from "../utils/constants.js";
+import { AvailableTaskStatus, TaskStatusEnum } from "../utils/constants.js";
 
-
-const TaskStatus = new Schema(
+const taskSchema = new Schema(
   {
     title: {
       type: String,
-      rewuired: true,
+      required: true,
       trim: true,
     },
     description: String,
@@ -24,21 +23,22 @@ const TaskStatus = new Schema(
       ref: "User",
     },
     status: {
-        type: String,
-        enum: AvailableTaskStatues,
-        default: TaskStatusEnum.TODO
+      type: String,
+      enum: AvailableTaskStatus,
+      default: TaskStatusEnum.TODO,
     },
     attachments: {
-        type: [{
-            url: String,
-            mimetype: String,
-            size: Number
-        }],
-        default: []
-    }
+      type: [
+        {
+          url: String,
+          mimetype: String,
+          size: Number,
+        },
+      ],
+      default: [],
+    },
   },
   { timestamps: true },
 );
 
-export const Task = mongoose.model("Task", taskSchema)
-
+export const Task = mongoose.model("Task", taskSchema);
