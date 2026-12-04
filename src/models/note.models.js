@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-const projectNoteSchema = newSchema(
+const projectNoteSchema = new Schema(
   {
     project: {
       type: Schema.Types.ObjectId,
@@ -17,7 +17,7 @@ const projectNoteSchema = newSchema(
       required: true,
     },
   },
-  { timestamps: true }, 
+  { timestamps: true },
 );
 
-export const PojectNote = mongoose.model("ProjectNote", projectNoteSchema);
+export const ProjectNote = mongoose.model("ProjectNote", projectNoteSchema);
