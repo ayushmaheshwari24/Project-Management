@@ -10,11 +10,15 @@ import {
   updateMemberRole,
   deleteProject,
 } from "../controllers/project.controller.js";
-import { validate } from "../middlewares/validator.middleware.js";
+import { validate } from "../middlewares/validate.middleware.js";
 import {
-  createProjectValidator,
-  addMemberToProjectValidator,
-} from "../validators/index.js";
+  projectIdParamSchema,
+  createProjectSchema,
+  updateProjectSchema,
+  addMemberToProjectSchema,
+  updateMemberRoleSchema,
+  projectMemberParamsSchema,
+} from "../validators/project.validator.js";
 import {
   verifyJWT,
   validateProjectPermission,
@@ -27,32 +31,50 @@ router.use(verifyJWT);
 router
   .route("/")
   .get(getProjects)
-  .post(createProjectValidator(), validate, createProject);
+  .post(validate(createProjectSchema), createProject);
 
 router
   .route("/:projectId")
-  .get(validateProjectPermission(AvailableUserRole), getProjectById)
+  .get(
+    validate(projectIdParamSchema),
+    validateProjectPermission(AvailableUserRole),
+    getProjectById,
+  )
   .put(
+    validate(updateProjectSchema),
     validateProjectPermission([UserRolesEnum.ADMIN]),
-    createProjectValidator(),
-    validate,
     updateProject,
   )
-  .delete(validateProjectPermission([UserRolesEnum.ADMIN]), deleteProject);
+  .delete(
+    validate(projectIdParamSchema),
+    validateProjectPermission([UserRolesEnum.ADMIN]),
+    deleteProject,
+  );
 
 router
   .route("/:projectId/members")
-  .get(validateProjectPermission(AvailableUserRole), getProjectsMembers)
+  .get(
+    validate(projectIdParamSchema),
+    validateProjectPermission(AvailableUserRole),
+    getProjectsMembers,
+  )
   .post(
+    validate(addMemberToProjectSchema),
     validateProjectPermission([UserRolesEnum.ADMIN]),
-    addMemberToProjectValidator(),
-    validate,
     addMembersToProject,
   );
 
 router
   .route("/:projectId/members/:userId")
-  .put(validateProjectPermission([UserRolesEnum.ADMIN]), updateMemberRole)
-  .delete(validateProjectPermission([UserRolesEnum.ADMIN]), deleteMember);
+  .put(
+    validate(updateMemberRoleSchema),
+    validateProjectPermission([UserRolesEnum.ADMIN]),
+    updateMemberRole,
+  )
+  .delete(
+    validate(projectMemberParamsSchema),
+    validateProjectPermission([UserRolesEnum.ADMIN]),
+    deleteMember,
+  );
 
 export default router;
