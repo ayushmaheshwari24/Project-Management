@@ -28,7 +28,7 @@ export const createTaskSchema = z.object({
   }),
   body: z.object({
     title: z
-      .string({ required_error: "Task title is required" })
+      .string({ error: "Task title is required" })
       .trim()
       .min(2, "Task title must be at least 2 characters")
       .max(150, "Task title cannot exceed 150 characters"),
@@ -36,9 +36,7 @@ export const createTaskSchema = z.object({
     assignedTo: objectIdSchema.optional(),
     status: z
       .enum(AvailableTaskStatus, {
-        errorMap: () => ({
-          message: `Status must be one of: ${AvailableTaskStatus.join(", ")}`,
-        }),
+        error: `Status must be one of: ${AvailableTaskStatus.join(", ")}`,
       })
       .optional(),
   }),
@@ -60,9 +58,7 @@ export const updateTaskSchema = z.object({
     assignedTo: objectIdSchema.optional(),
     status: z
       .enum(AvailableTaskStatus, {
-        errorMap: () => ({
-          message: `Status must be one of: ${AvailableTaskStatus.join(", ")}`,
-        }),
+        error: `Status must be one of: ${AvailableTaskStatus.join(", ")}`,
       })
       .optional(),
   }),
@@ -75,7 +71,7 @@ export const createSubTaskSchema = z.object({
   }),
   body: z.object({
     title: z
-      .string({ required_error: "Subtask title is required" })
+      .string({ error: "Subtask title is required" })
       .trim()
       .min(1, "Subtask title is required")
       .max(150, "Subtask title cannot exceed 150 characters"),
@@ -95,7 +91,7 @@ export const updateSubTaskSchema = z.object({
       .max(150, "Subtask title cannot exceed 150 characters")
       .optional(),
     isCompleted: z
-      .boolean({ invalid_type_error: "isCompleted must be a boolean" })
+      .boolean({ error: "isCompleted must be a boolean" })
       .optional(),
   }),
 });

@@ -11,7 +11,7 @@ export const projectIdParamSchema = z.object({
 export const createProjectSchema = z.object({
   body: z.object({
     name: z
-      .string({ required_error: "Project name is required" })
+      .string({ error: "Project name is required" })
       .trim()
       .min(2, "Project name must be at least 2 characters")
       .max(100, "Project name cannot exceed 100 characters"),
@@ -25,7 +25,7 @@ export const updateProjectSchema = z.object({
   }),
   body: z.object({
     name: z
-      .string({ required_error: "Project name is required" })
+      .string({ error: "Project name is required" })
       .trim()
       .min(2, "Project name must be at least 2 characters")
       .max(100, "Project name cannot exceed 100 characters"),
@@ -39,14 +39,12 @@ export const addMemberToProjectSchema = z.object({
   }),
   body: z.object({
     email: z
-      .string({ required_error: "Member email is required" })
+      .string({ error: "Member email is required" })
       .trim()
       .toLowerCase()
       .email("Invalid email address"),
     role: z.enum(AvailableUserRole, {
-      errorMap: () => ({
-        message: `Role must be one of: ${AvailableUserRole.join(", ")}`,
-      }),
+      error: `Role must be one of: ${AvailableUserRole.join(", ")}`,
     }),
   }),
 });
@@ -58,9 +56,7 @@ export const updateMemberRoleSchema = z.object({
   }),
   body: z.object({
     newRole: z.enum(AvailableUserRole, {
-      errorMap: () => ({
-        message: `Role must be one of: ${AvailableUserRole.join(", ")}`,
-      }),
+      error: `Role must be one of: ${AvailableUserRole.join(", ")}`,
     }),
   }),
 });
