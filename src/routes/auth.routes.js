@@ -5,7 +5,7 @@ import {
   logoutUser,
   verifyEmail,
   refreshAccessToken,
-  forgotPassworRequest,
+  forgotPasswordRequest,
   resetForgotPassword,
   getCurrentUser,
   changeCurrentPassword,
@@ -33,19 +33,19 @@ router
 router.route("/refresh-token").post(refreshAccessToken);
 router
   .route("/forgot-password")
-  .post(validate(forgotPasswordSchema), forgotPassworRequest);
+  .post(validate(forgotPasswordSchema), forgotPasswordRequest);
 router
   .route("/reset-password/:resetToken")
   .post(validate(resetPasswordSchema), resetForgotPassword);
 
 // secure routes
 router.route("/logout").post(verifyJWT, logoutUser);
-router.route("/corrent-user").post(verifyJWT, getCurrentUser);
+router.route("/current-user").post(verifyJWT, getCurrentUser);
 router
   .route("/change-password")
   .post(verifyJWT, validate(changePasswordSchema), changeCurrentPassword);
 router
-  .route("/resend-email-verificatoin")
+  .route("/resend-email-verification")
   .post(verifyJWT, resendEmailVerification);
 
 export default router;
