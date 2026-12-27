@@ -3,6 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
+import { errorHandler } from "./middlewares/error.middleware.js";
 
 const app = express();
 
@@ -71,5 +72,7 @@ app.use("/api/v1/notes", noteRouter);
 app.get("/", (req, res) => {
   res.send("Welcome to Project Management API");
 });
+
+app.use(errorHandler);
 
 export default app;
